@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo BY VAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Cormorant+Garamond:wght@300;500;600&family=Pinyon+Script&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday shopping, warm and playful like the brand's knit
+   IDEA   the brand's own printed catalogue: cream photo cards on white, thick orange and pink yarn ribbons
+   PICTURE yarn-ribbon hero with the three Christmas sweaters as the featured trio
+   COLOUR knit stripes red #a3162a/#b9545d, deep burgundy #4a0610, cream paper #efebe4, burgundy ink #7a0f1c
+   TYPE   Great Vibes (Christmas title only) + Lexend, clean geometric sans
+   LAYOUT hero title + trio, sticky chips, 2-col grid on phone / 4-col desktop, info bands, footer */
+:root{color-scheme:light;--bg:#f1ece4;--ink:#3a1a1c;--soft:#7d6a66;--or:#7a0f1c;--pk:#a3162a;--mu:#8a1a22;--cr:#fbf8f2;--bl:#7a0f1c;--line:#e2d6ca;--paper:#efebe4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:linear-gradient(rgba(241,236,228,.62),rgba(241,236,228,.62)),repeating-linear-gradient(90deg,#a3162a 0 26px,#b9545d 26px 44px);background-color:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.emb{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;color:#f9f7f2;text-shadow:1px 1px 0 rgba(122,15,28,.55),2px 2px 4px rgba(74,6,16,.2),-1px -1px 0 #fff}
+.scr2{font-family:'Pinyon Script',cursive;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#f5efe3;background:#9e1622 repeating-linear-gradient(90deg,#a3162a 0 26px,#b9545d 26px 44px);padding-block:clamp(56px,7vw,88px) clamp(36px,5vw,64px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,transparent 40%,rgba(48,4,12,.45));pointer-events:none}
+.hero .wrap{position:relative;display:grid;justify-items:center;gap:clamp(28px,4vw,44px)}
+.paper{position:relative;width:min(100%,560px);background:#efebe4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:#5a0b16;text-align:center;padding:clamp(96px,14vw,128px) clamp(20px,5vw,48px) 36px;box-shadow:0 18px 40px rgba(40,2,8,.45),0 2px 0 rgba(255,255,255,.4) inset}
+.bow{position:absolute;left:50%;top:-34px;width:clamp(150px,30vw,200px);transform:translateX(-50%);filter:drop-shadow(0 6px 6px rgba(40,2,8,.35))}
+.month{font:600 clamp(20px,3vw,26px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;margin:0 0 14px}
+.hero h1{margin:0;font-weight:400;line-height:1}
+.hero h1 .caps{display:block;font:300 clamp(46px,10vw,84px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em;color:#f7f4ee;text-shadow:1px 1px 1px rgba(90,60,50,.35),-1px -1px 0 #fff}
+.hero h1 .scr{display:block;font:400 clamp(70px,15vw,132px)/.8 'Pinyon Script',cursive;color:#7a0f1c;margin:-.18em 0 .12em}
+.ed{font:500 13px Lexend,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a0f1c;margin:0 0 18px}
+.paper p.lead{font:400 16px/1.55 Lexend,sans-serif;color:#4a2a2a;max-width:30em;margin:0 auto 20px}
+.corner{display:flex;justify-content:space-between;font:500 17px 'Cormorant Garamond',Georgia,serif;color:#8a1a22;margin-top:26px}
+.hero .ctas{justify-content:center}
+.hero .cta{background:#7a0f1c}
+.hero .cta.alt{background:transparent;color:#7a0f1c;border:1.5px solid #7a0f1c}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+.tag{border:1px solid #c9b8ae;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:500;color:#5a0b16;white-space:nowrap;background:rgba(255,255,255,.35)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:13px 24px;min-height:48px}
+.cta.alt{background:var(--pk)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,18px);width:min(100%,760px)}
+.trio a{background:#f5efe3;padding:8px 8px 12px;text-decoration:none;color:#5a0b16;box-shadow:0 10px 24px rgba(40,2,8,.35);text-align:center}
+.trio img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.trio b{display:block;font:600 clamp(15px,2.4vw,19px)/1.15 'Cormorant Garamond',Georgia,serif;margin-top:8px}
+.trio span{font:500 13px Lexend,sans-serif;color:#8a1a22}
+.trio a:nth-child(1){transform:rotate(-2deg)}.trio a:nth-child(3){transform:rotate(2deg)}
+.trio-t{font:400 clamp(40px,6vw,56px)/1 'Pinyon Script',cursive;color:#f5efe3;margin:0 0 -14px;text-shadow:0 2px 8px rgba(40,2,8,.4)}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="paper">
+      <svg class="bow" viewBox="0 0 200 150" aria-hidden="true">
+        <defs><linearGradient id="vel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3182c"/><stop offset=".55" stop-color="#6e0b19"/><stop offset="1" stop-color="#4a0610"/></linearGradient></defs>
+        <path d="M96 52 C70 20 26 8 18 34 C12 56 52 70 92 62Z" fill="url(#vel)"/>
+        <path d="M104 52 C130 20 174 8 182 34 C188 56 148 70 108 62Z" fill="url(#vel)"/>
+        <path d="M92 64 L58 138 L72 132 L84 146 L100 70Z" fill="url(#vel)"/>
+        <path d="M108 64 L140 136 L127 131 L117 146 L100 70Z" fill="url(#vel)"/>
+        <path d="M40 36 C56 30 74 40 88 54" fill="none" stroke="#c84a5c" stroke-width="3" opacity=".5"/>
+        <path d="M160 36 C144 30 126 40 112 54" fill="none" stroke="#c84a5c" stroke-width="3" opacity=".5"/>
+        <rect x="88" y="46" width="24" height="24" rx="8" fill="#8b1222"/>
+        <rect x="92" y="50" width="10" height="5" rx="2.5" fill="#c84a5c" opacity=".6"/>
+      </svg>
+      <p class="month">DICIEMBRE</p>
+      <h1><span class="caps">CATÁLOGO</span><span class="scr">Navidad</span></h1>
+      <p class="ed">BY VAL · Edición limitada</p>
+      <p class="lead">Sweater, Cardigan y Chalecos Tejidos con personalidad, en ediciones limitadas. ¡Ponle color a los días grises!</p>
+      <div class="tags"><span class="tag">Talla única oversize (S/M)</span><span class="tag">Envíos a toda Colombia</span><span class="tag">Producto colombiano</span></div>
+      <div class="ctas"><a class="cta" href="#catalogo">Ver todo el catálogo</a><a class="cta alt" id="waTop" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
+    </div>
+    <p class="trio-t">Christmas Collection</p>
+    <div class="trio" id="trio"></div>
+  </div>
+</header>
+
+<style>
+.shelf{padding-block:clamp(28px,4vw,48px) 8px}
+.row{margin-bottom:clamp(24px,3vw,36px)}
+.rowh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rowh h2{font:400 clamp(30px,4.2vw,42px)/1 Bellefair,'Cormorant Garamond',Georgia,serif;text-transform:uppercase;color:#7a0f1c;margin:0}
+.rowh p{margin:4px 0 0;color:#4a0610;font-size:14px}
+.arr{display:flex;gap:6px;flex:none}
+.arr button{width:44px;height:44px;border-radius:50%;border:1.5px solid #7a0f1c;background:var(--cr);color:#7a0f1c;font:500 20px Lexend,sans-serif;cursor:pointer}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.mini{flex:0 0 clamp(150px,40vw,210px);scroll-snap-align:start;background:var(--cr);padding:8px 8px 12px;box-shadow:0 8px 18px rgba(74,6,16,.12);border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.mini img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.mini b{display:block;font:300 13px/1.35 Lexend,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a0f1c;margin-top:8px}
+.mini span{font-weight:600;color:#7a0f1c;font-size:15px}
+@media(max-width:600px){.arr{display:none}}
+</style>
+<section class="band shelf" id="vitrinas">
+  <div class="wrap">
+    <div class="row">
+      <div class="rowh"><div><h2>Las que vuelan</h2><p>Las referencias que más se agotan. Desliza para ver más.</p></div><div class="arr"><button data-s="hot" data-d="-1" aria-label="Anterior">‹</button><button data-s="hot" data-d="1" aria-label="Siguiente">›</button></div></div>
+      <div class="strip" id="hot"></div>
+    </div>
+    <div class="row">
+      <div class="rowh"><div><h2>Regalos desde $74.900</h2><p>Para el amigo secreto y los detalles de Navidad.</p></div><div class="arr"><button data-s="gift" data-d="-1" aria-label="Anterior">‹</button><button data-s="gift" data-d="1" aria-label="Siguiente">›</button></div></div>
+      <div class="strip" id="gift"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,#f1ece4 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--cr);color:var(--ink);font:500 15px Lexend,sans-serif;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:#7a0f1c;border-color:#7a0f1c;color:#fff}
+.chip:focus-visible,.cta:focus-visible,.buy:focus-visible,.sw:focus-visible{outline:3px solid #7a0f1c;outline-offset:2px}
+.tog{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;margin-left:auto;padding-left:8px;white-space:nowrap;cursor:pointer;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:#7a0f1c}
+@media(max-width:700px){html{scroll-padding-top:112px}.bar .wrap{flex-wrap:wrap;overflow-x:visible;gap:6px;padding-block:8px}.chip{padding:8px 13px;font-size:14px;min-height:40px}.tog{margin-left:0;padding-left:4px;min-height:40px}}
+</style>
+<nav class="bar" aria-label="Categorías"><div class="wrap" id="chips"></div></nav>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,230px),1fr));gap:clamp(12px,2vw,22px)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.head h2{font-size:clamp(40px,6vw,64px);line-height:1;margin:0}
+.head p{margin:0;color:#4a0610;font-size:15px;font-weight:500}
+.card{background:var(--cr);border-radius:4px;padding:8px 8px 12px;display:flex;flex-direction:column;box-shadow:0 8px 20px rgba(74,6,16,.10)}
+.ph{position:relative;border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:#e9e1d6}
+.card h3{font:300 14px/1.35 Lexend,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:12px 4px 4px;color:#7a0f1c}
+.pr{margin:0 4px 8px;font-weight:600;color:#7a0f1c;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 6px}
+.sw{position:relative;width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cdbfb3;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px #7a0f1c}
+.sw.x::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#4a0610;transform:rotate(45deg)}
+.cn{margin:0 4px 10px;font-size:13px;color:#4a0610}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:#7a0f1c;color:#fff;text-decoration:none;font-weight:600;font-size:14px;text-align:center;padding:8px 10px}
+.buy.wa{background:transparent;color:#7a0f1c;border:1.5px solid #7a0f1c}
+.buy.out{background:transparent;color:var(--soft);border:1.5px solid var(--line)}
+.ph.sold::after{content:"Agotado";position:absolute;left:8px;top:8px;background:#4a0610;color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px}
+.ph.sold img{filter:grayscale(.55);opacity:.7}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px}
+.pg{min-width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--cr);color:#7a0f1c;font:500 16px Lexend,sans-serif;cursor:pointer;padding:0 12px}
+.pg[aria-current=page]{background:#7a0f1c;border-color:#7a0f1c;color:#fff}
+.pg:disabled{opacity:.4;cursor:default}
+.empty{grid-column:1/-1;text-align:center;color:#4a0610;padding:40px 0}
+</style>
+<main class="band" id="catalogo">
+  <div class="wrap">
+    <div class="head"><h2 id="ttl" class="emb">Todo</h2><p id="cnt"></p></div>
+    <div class="grid" id="grid"></div>
+    <nav class="pager" id="pager" aria-label="Páginas"></nav>
+  </div>
+</main>
+<style>
+.info{background:#5a0c17 repeating-linear-gradient(90deg,#5a0c17 0 26px,#6e3036 26px 44px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.box{position:relative;background:#6e1418;color:#f2e4d8;border-radius:2px;padding:34px 28px 30px;box-shadow:0 14px 30px rgba(10,0,2,.45)}
+.box::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(227,194,174,.75);outline:1px solid rgba(227,194,174,.45);outline-offset:-6px;border-radius:14px;pointer-events:none}
+.box>*{position:relative}
+.box h2{font:400 clamp(38px,4.6vw,50px)/1 Bellefair,'Cormorant Garamond',Georgia,serif;text-transform:uppercase;letter-spacing:.01em;color:#e3c2ae;margin:0 0 14px;text-align:center}
+.box p{margin:0 0 10px}
+.big{font-weight:600;color:#fff;font-size:19px;text-align:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;text-align:right;border-bottom:1px solid rgba(227,194,174,.3);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;font-size:13px;color:#e3c2ae}
+.pays{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.pays span{background:transparent;border:1px solid #e3c2ae;color:#f2e4d8;font-weight:600;font-size:14px;border-radius:999px;padding:6px 13px;white-space:nowrap}
+ol{margin:0;padding-left:20px}
+ol li{margin-bottom:6px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band info" id="info">
+  <div class="wrap cols">
+    <div class="box">
+      <h2>Talla única</h2>
+      <p class="big">Todas son oversize (S/M)</p>
+      <p>Medidas aproximadas de la prenda, en centímetros (ancho o busto, cintura o cadera, y largo):</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Referencia</th><th>Ancho</th><th>Cadera</th><th>Largo</th></tr></thead>
+        <tbody id="med"></tbody>
+      </table></div>
+    </div>
+    <div class="box">
+      <h2>Envíos</h2>
+      <p>Enviamos a toda Colombia con Interrapidísimo. La entrega tarda de 1 a 2 días hábiles.</p>
+      <p>Normalmente no despachamos el mismo día del pago.</p>
+      <p>Trabajamos bajo slow fashion: producimos pocas unidades, por eso se agotan rápido. Te recomendamos pedir con anticipación.</p>
+    </div>
+    <div class="box">
+      <h2>Pagos y pedidos</h2>
+      <div class="pays"><span>Bre-B</span><span>Bancolombia</span><span>Davivienda</span><span>Tarjeta de crédito</span><span>Wompi: PSE, Su+, Nequi</span></div>
+      <ol>
+        <li>Elige tu prenda en este catálogo.</li>
+        <li>Toca "Comprar" para pagar en la web, o "Pedir por WhatsApp" para que Val te ayude.</li>
+        <li>Paga por el medio que prefieras y recibe tu tejido en casa.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:#9e1622 repeating-linear-gradient(90deg,#a3162a 0 26px,#b9545d 26px 44px);color:#f5efe3;text-align:center}
+.foot{padding-bottom:96px}
+.foot h2{font-size:clamp(64px,11vw,110px);line-height:1;margin:0 0 6px;color:#f5efe3;text-shadow:0 2px 10px rgba(40,2,8,.45)}
+.foot p{margin:0 0 20px}
+.foot .ctas{justify-content:center}
+.foot .cta{background:#f5efe3;color:#7a0f1c}
+.foot .cta.alt{background:transparent;color:#f5efe3;border:1.5px solid #f5efe3}
+.small{font-size:14px;opacity:.9;margin-top:22px!important}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;background:#25D366;color:#fff;border-radius:999px;padding:12px 18px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18);min-height:48px;display:flex;align-items:center}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <h2 class="scr2">¿Te antojaste?</h2>
+    <p>Escríbele a Val y te ayuda a elegir el tuyo.</p>
+    <div class="ctas"><a class="cta" id="waFoot" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="cta alt" href="https://byvalstore.com/shop/" target="_blank" rel="noopener">Comprar en byvalstore.com</a><a class="cta alt" href="https://www.instagram.com/by____val/" target="_blank" rel="noopener">Instagram @by____val</a></div>
+    <p class="small">WhatsApp 301 751 0667</p>
+  </div>
+</footer>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(40,4,10,.62);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.dlg{position:relative;background:var(--cr);width:min(100%,860px);max-height:calc(100% - 24px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);box-shadow:0 30px 60px rgba(20,0,4,.45)}
+.dlg img{width:100%;height:100%;max-height:640px;object-fit:cover}
+.dlg .in{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:10px}
+.dlg h3{font:400 clamp(30px,4vw,40px)/1.05 Bellefair,'Cormorant Garamond',Georgia,serif;text-transform:uppercase;color:#7a0f1c;margin:0;padding-right:44px}
+.dlg .pr{margin:0;font-size:20px}
+.dlg .sw{width:38px;height:38px}
+.dlg .note{font-size:14px;color:#4a0610;margin:0}
+.dlg .mt{font-size:14px;margin:0;border-top:1px solid var(--line);padding-top:10px}
+.dlg .buy{margin-top:6px}
+.closeb{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#7a0f1c;font:400 26px/1 Lexend,sans-serif;cursor:pointer;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dlg .ph.sold::after{top:14px;left:14px}
+@media(max-width:700px){.dlg{grid-template-columns:1fr}.dlg img{max-height:52vh}}
+</style>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dn">
+    <button class="closeb" id="dx" aria-label="Cerrar">×</button>
+    <div class="ph" id="dph"><img id="dimg" alt=""></div>
+    <div class="in">
+      <h3 id="dn"></h3>
+      <p class="pr" id="dp"></p>
+      <p class="note">Talla única oversize (S/M) · Envíos a toda Colombia en 1 a 2 días hábiles</p>
+      <div class="sws" id="dsw"></div>
+      <p class="cn" id="dc"></p>
+      <p class="mt" id="dm"></p>
+      <a class="buy" id="db" href="#" target="_blank" rel="noopener"></a>
+      <a class="buy wa" id="dw" href="#" target="_blank" rel="noopener">Preguntarle a Val por WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const ITEMS = [{"n": "Chaleco Print Blue", "c": "chalecos", "img": "img/p02-00.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print/", "web": true, "p": 74900, "f": "Chaleco Print", "col": "Blue", "hex": "#7da7d9"}, {"n": "Chaleco Print Rosé", "c": "chalecos", "img": "img/p02-01.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print/", "web": true, "p": 74900, "f": "Chaleco Print", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Chaleco Print Nude", "c": "chalecos", "img": "img/p02-02.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print/", "web": true, "p": 74900, "f": "Chaleco Print", "col": "Nude", "hex": "#e8c9b0"}, {"n": "T-shirt Lines Navy", "c": "chalecos", "img": "img/p02-10.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print-3-2/", "web": true, "p": 74900, "f": "T-shirt Lines", "col": "Navy", "hex": "#1f2a4d"}, {"n": "T-shirt Lines Blue", "c": "chalecos", "img": "img/p02-11.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print-3-2/", "web": true, "p": 74900, "f": "T-shirt Lines", "col": "Blue", "hex": "#7da7d9"}, {"n": "T-shirt Lines Rosé", "c": "chalecos", "img": "img/p02-12.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print-3-2/", "web": true, "p": 74900, "f": "T-shirt Lines", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Chaleco Polo Navy", "c": "chalecos", "img": "img/p03-00.jpg", "sold": true, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Chaleco%20Polo%20Navy%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 79900, "f": "Chaleco Polo", "col": "Navy", "hex": "#1f2a4d"}, {"n": "Chaleco Polo Vino", "c": "chalecos", "img": "img/p03-01.jpg", "sold": true, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Chaleco%20Polo%20Vino%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 79900, "f": "Chaleco Polo", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Chaleco Polo Blue", "c": "chalecos", "img": "img/p03-02.jpg", "sold": true, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Chaleco%20Polo%20Blue%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 79900, "f": "Chaleco Polo", "col": "Blue", "hex": "#7da7d9"}, {"n": "Chaleco Rosé Print", "c": "chalecos", "img": "img/p03-10.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print-rose/", "web": true, "p": 79900, "f": "Chaleco Print 2", "col": "Rosé", "hex": "#f2b6c6", "t": "Chaleco Print"}, {"n": "Chaleco Nude Print", "c": "chalecos", "img": "img/p03-11.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-nude-print/", "web": true, "p": 79900, "f": "Chaleco Print 2", "col": "Nude", "hex": "#e8c9b0", "t": "Chaleco Print"}, {"n": "Chaleco Brown Print", "c": "chalecos", "img": "img/p03-12.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print-brown/", "web": true, "p": 79900, "f": "Chaleco Print 2", "col": "Brown", "hex": "#6b4a3a", "t": "Chaleco Print"}, {"n": "T-shirt Rosé Print", "c": "chalecos", "img": "img/p04-00.jpg", "sold": true, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20T-shirt%20Ros%C3%A9%20Print%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 79900, "f": "T-shirt Print", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "T-shirt Fucsia Print", "c": "chalecos", "img": "img/p04-01.jpg", "sold": true, "u": "https://byvalstore.com/product/cardigan-yellow-pop/", "web": true, "p": 79900, "f": "T-shirt Print", "col": "Fucsia", "hex": "#e0338a"}, {"n": "T-shirt Brown Print", "c": "chalecos", "img": "img/p04-02.jpg", "sold": true, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20T-shirt%20Brown%20Print%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 79900, "f": "T-shirt Print", "col": "Brown", "hex": "#6b4a3a"}, {"n": "Chaleco Duo Fucsia", "c": "chalecos", "img": "img/p04-10.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Chaleco%20Duo%20Fucsia%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 84900, "f": "Chaleco Duo", "col": "Fucsia", "hex": "#e0338a"}, {"n": "Chaleco Duo Rosé", "c": "chalecos", "img": "img/p04-11.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Chaleco%20Duo%20Ros%C3%A9%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 84900, "f": "Chaleco Duo", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Chaleco Duo Brown", "c": "chalecos", "img": "img/p04-12.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Chaleco%20Duo%20Brown%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 84900, "f": "Chaleco Duo", "col": "Brown", "hex": "#6b4a3a"}, {"n": "Sweater Lila Pop", "c": "sweaters", "img": "img/p05-00.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-lila-pop-copia/", "web": true, "p": 84900, "f": "Sweater Lila Pop", "col": "", "hex": "#dca98c"}, {"n": "Sweater Polo Rayado Vino", "c": "sweaters", "img": "img/p05-01.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print-2/", "web": true, "p": 89900, "f": "Sweater Polo Rayado", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Sweater Polo Rayado Blue", "c": "sweaters", "img": "img/p05-02.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print-2/", "web": true, "p": 89900, "f": "Sweater Polo Rayado", "col": "Blue", "hex": "#7da7d9"}, {"n": "Sweater Polo Rayado Yellow", "c": "sweaters", "img": "img/p05-10.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print-2/", "web": true, "p": 89900, "f": "Sweater Polo Rayado", "col": "Yellow", "hex": "#f2cf4a"}, {"n": "Sweater Polo Rayado Rosé", "c": "sweaters", "img": "img/p05-11.jpg", "sold": false, "u": "https://byvalstore.com/product/chaleco-print-2/", "web": true, "p": 89900, "f": "Sweater Polo Rayado", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Sweater Christmas Red", "c": "navidad", "img": "img/p06-00.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-christmas-red/", "web": true, "p": 89900, "f": "Sweater Christmas", "col": "Red", "hex": "#c4161c"}, {"n": "Sweater Christmas Navy", "c": "navidad", "img": "img/p06-01.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-christmas-navy/", "web": true, "p": 89900, "f": "Sweater Christmas", "col": "Navy", "hex": "#1f2a4d"}, {"n": "Sweater Christmas Latte", "c": "navidad", "img": "img/p06-02.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-christmas-latte/", "web": true, "p": 89900, "f": "Sweater Christmas", "col": "Latte", "hex": "#c9a98a"}, {"n": "Sweater Polo Rosé", "c": "sweaters", "img": "img/p06-10.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-polo-rose/", "web": true, "p": 89900, "f": "Sweater Polo", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Sweater Polo Vino", "c": "sweaters", "img": "img/p06-11.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-polo-vino/", "web": true, "p": 89900, "f": "Sweater Polo", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Sweater Polo Navy", "c": "sweaters", "img": "img/p06-12.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-polo-navy/", "web": true, "p": 89900, "f": "Sweater Polo", "col": "Navy", "hex": "#1f2a4d"}, {"n": "Sweater Marquesa Vino", "c": "sweaters", "img": "img/p07-00.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-marquesa-vino/", "web": true, "p": 89900, "f": "Sweater Marquesa", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Sweater Marquesa Brown", "c": "sweaters", "img": "img/p07-01.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-marquesa-brown/", "web": true, "p": 89900, "f": "Sweater Marquesa", "col": "Brown", "hex": "#6b4a3a"}, {"n": "Sweater Marquesa Green", "c": "sweaters", "img": "img/p07-02.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-marquesa-green/", "web": true, "p": 89900, "f": "Sweater Marquesa", "col": "Green", "hex": "#6f8f3a"}, {"n": "Sweater Marquesa Yellow", "c": "sweaters", "img": "img/p07-10.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-marquesa-yellow/", "web": true, "p": 89900, "f": "Sweater Marquesa", "col": "Yellow", "hex": "#f2cf4a"}, {"n": "Sweater Marquesa Rose", "c": "sweaters", "img": "img/p07-11.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-marquesa-rosa/", "web": true, "p": 89900, "f": "Sweater Marquesa", "col": "Rose", "hex": "#f2b6c6"}, {"n": "Sweater Marquesa Red", "c": "sweaters", "img": "img/p07-12.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-marquesa-red/", "web": true, "p": 89900, "f": "Sweater Marquesa", "col": "Red", "hex": "#c4161c"}, {"n": "Sweater Sábana Yellow", "c": "sweaters", "img": "img/p08-00.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Sweater%20S%C3%A1bana%20Yellow%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Sweater Sábana", "col": "Yellow", "hex": "#f2cf4a"}, {"n": "Sweater Sábana Green", "c": "sweaters", "img": "img/p08-01.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Sweater%20Sabana%20Green%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Sweater Sábana", "col": "Green", "hex": "#6f8f3a"}, {"n": "Sweater Sábana Cherry", "c": "sweaters", "img": "img/p08-02.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-sabana-cherry/", "web": true, "p": 89900, "f": "Sweater Sábana", "col": "Cherry", "hex": "#b3123a"}, {"n": "Sweater Sábana Blue", "c": "sweaters", "img": "img/p08-10.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-sabana-blue/", "web": true, "p": 89900, "f": "Sweater Sábana", "col": "Blue", "hex": "#7da7d9"}, {"n": "Sweater Sábana Magenta", "c": "sweaters", "img": "img/p08-11.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-sabana-magenta/", "web": true, "p": 89900, "f": "Sweater Sábana", "col": "Magenta", "hex": "#c2187e"}, {"n": "Sweater Sábana Vino", "c": "sweaters", "img": "img/p08-12.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Sweater%20S%C3%A1bana%20Vino%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Sweater Sábana", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Sweater Soho Vino", "c": "sweaters", "img": "img/p09-00.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-soho-vino/", "web": true, "p": 89900, "f": "Sweater Soho", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Sweater Soho Brown", "c": "sweaters", "img": "img/p09-01.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-soho-brown/", "web": true, "p": 89900, "f": "Sweater Soho", "col": "Brown", "hex": "#6b4a3a"}, {"n": "Sweater Soho Cherry", "c": "sweaters", "img": "img/p09-02.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-soho-cherry/", "web": true, "p": 89900, "f": "Sweater Soho", "col": "Cherry", "hex": "#b3123a"}, {"n": "Sweater Soho White", "c": "sweaters", "img": "img/p09-10.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-soho-white/", "web": true, "p": 89900, "f": "Sweater Soho", "col": "White", "hex": "#f4f1ec"}, {"n": "Sweater Soho Blue", "c": "sweaters", "img": "img/p09-11.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-soho-blue/", "web": true, "p": 89900, "f": "Sweater Soho", "col": "Blue", "hex": "#7da7d9"}, {"n": "Sweater Soho Red", "c": "sweaters", "img": "img/p09-12.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Sweater%20Soho%20Red%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Sweater Soho", "col": "Red", "hex": "#c4161c"}, {"n": "Sweater Polka Blue", "c": "sweaters", "img": "img/p10-00.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-polka/", "web": true, "p": 89900, "f": "Sweater Polka", "col": "Blue", "hex": "#7da7d9"}, {"n": "Sweater Polka Fucsia", "c": "sweaters", "img": "img/p10-01.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-polka/", "web": true, "p": 89900, "f": "Sweater Polka", "col": "Fucsia", "hex": "#e0338a"}, {"n": "Sweater Polka Yellow", "c": "sweaters", "img": "img/p10-02.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-polka/", "web": true, "p": 89900, "f": "Sweater Polka", "col": "Yellow", "hex": "#f2cf4a"}, {"n": "Sweater Polka Cherry", "c": "sweaters", "img": "img/p10-10.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-polka/", "web": true, "p": 89900, "f": "Sweater Polka", "col": "Cherry", "hex": "#b3123a"}, {"n": "Sweater Polka Rosé", "c": "sweaters", "img": "img/p10-11.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-polka/", "web": true, "p": 89900, "f": "Sweater Polka", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Sweater Polka Vino", "c": "sweaters", "img": "img/p10-12.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-polka-vino/", "web": true, "p": 89900, "f": "Sweater Polka", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Sweater Polo Brown", "c": "sweaters", "img": "img/p11-00.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-polo-brown/", "web": true, "p": 89900, "f": "Sweater Polo", "col": "Brown", "hex": "#6b4a3a"}, {"n": "Sweater Rugby Yellow", "c": "sweaters", "img": "img/p11-01.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-rugby-yellow/", "web": true, "p": 89900, "f": "Sweater Rugby", "col": "Yellow", "hex": "#f2cf4a"}, {"n": "Sweater Rugby Rosé", "c": "sweaters", "img": "img/p11-02.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-rugby-rose/", "web": true, "p": 89900, "f": "Sweater Rugby", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Sweater Rugby Cherry", "c": "sweaters", "img": "img/p11-10.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-rugby-cherry/", "web": true, "p": 89900, "f": "Sweater Rugby", "col": "Cherry", "hex": "#b3123a"}, {"n": "Sweater Rugby Fucsia", "c": "sweaters", "img": "img/p11-11.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-rugby-fucsia/", "web": true, "p": 89900, "f": "Sweater Rugby", "col": "Fucsia", "hex": "#e0338a"}, {"n": "Sweater Milano Vino", "c": "sweaters", "img": "img/p11-12.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-milano-vino/", "web": true, "p": 89900, "f": "Sweater Milano", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Sweater Milano Berry", "c": "sweaters", "img": "img/p12-00.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-milano-berry/", "web": true, "p": 89900, "f": "Sweater Milano", "col": "Berry", "hex": "#8e2a52"}, {"n": "Sweater Milano Cherry", "c": "sweaters", "img": "img/p12-01.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-milano-cherry/", "web": true, "p": 89900, "f": "Sweater Milano", "col": "Cherry", "hex": "#b3123a"}, {"n": "Sweater Milano Chelsea", "c": "sweaters", "img": "img/p12-02.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-milano-chelsea/", "web": true, "p": 89900, "f": "Sweater Milano", "col": "Chelsea", "hex": "#403732"}, {"n": "Sweater Milano Oliva", "c": "sweaters", "img": "img/p12-10.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-milano-oliva/", "web": true, "p": 89900, "f": "Sweater Milano", "col": "Oliva", "hex": "#5f6339"}, {"n": "Sweater Milano Butter", "c": "sweaters", "img": "img/p12-11.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-milano-sunny/", "web": true, "p": 89900, "f": "Sweater Milano", "col": "Butter", "hex": "#f6e3a1"}, {"n": "Sweater Fiorella Candy", "c": "sweaters", "img": "img/p12-12.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-fiorella-candy/", "web": true, "p": 94900, "f": "Sweater Fiorella", "col": "Candy", "hex": "#f7a8c8"}, {"n": "Sweater Fiorella Butter", "c": "sweaters", "img": "img/p13-00.jpg", "sold": true, "u": "https://byvalstore.com/product/sweater-fiorella-yellow-2/", "web": true, "p": 94900, "f": "Sweater Fiorella", "col": "Butter", "hex": "#f6e3a1"}, {"n": "Sweater Fiorella Chelsea", "c": "sweaters", "img": "img/p13-01.jpg", "sold": true, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Sweater%20Fiorella%20Chelsea%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 94900, "f": "Sweater Fiorella", "col": "Chelsea", "hex": "#272020"}, {"n": "Sweater Fiorella Vino", "c": "sweaters", "img": "img/p13-02.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-fiorella-vino/", "web": true, "p": 94900, "f": "Sweater Fiorella", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Sweater Fiorella Cherry", "c": "sweaters", "img": "img/p13-10.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-fiorella-cherry/", "web": true, "p": 94900, "f": "Sweater Fiorella", "col": "Cherry", "hex": "#b3123a"}, {"n": "Sweater Fiorella Mocca", "c": "sweaters", "img": "img/p13-11.jpg", "sold": false, "u": "https://byvalstore.com/product/sweater-fiorella-mocca/", "web": true, "p": 94900, "f": "Sweater Fiorella", "col": "Mocca", "hex": "#7b5a46"}, {"n": "Sweater Fiorella Bear", "c": "sweaters", "img": "img/p13-12.jpg", "sold": false, "u": "https://byvalstore.com/product/producto/", "web": true, "p": 94900, "f": "Sweater Fiorella", "col": "Bear", "hex": "#8b5e3c"}, {"n": "Cardigan Polka Brown", "c": "cardigans", "img": "img/p14-00.jpg", "sold": false, "u": "https://byvalstore.com/product/cardigan-polka-brown/", "web": true, "p": 89900, "f": "Cardigan Polka", "col": "Brown", "hex": "#6b4a3a"}, {"n": "Cardigan Polka Fucsia", "c": "cardigans", "img": "img/p14-01.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Cardigan%20Polka%20Fucsia%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Cardigan Polka", "col": "Fucsia", "hex": "#e0338a"}, {"n": "Cardigan Polka Navy", "c": "cardigans", "img": "img/p14-02.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Cardigan%20Polka%20Navy%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Cardigan Polka", "col": "Navy", "hex": "#1f2a4d"}, {"n": "Cardigan Polka Rosé", "c": "cardigans", "img": "img/p14-10.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Cardigan%20Polka%20Ros%C3%A9%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Cardigan Polka", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Cardigan Rombos Orange", "c": "cardigans", "img": "img/p14-11.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Cardigan%20Rombos%20Orange%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Cardigan Rombos", "col": "Orange", "hex": "#f08a3c"}, {"n": "Cardigan Rombos Vino", "c": "cardigans", "img": "img/p14-12.jpg", "sold": false, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Cardigan%20Rombos%20Vino%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Cardigan Rombos", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Cardigan Sweet Mocca", "c": "cardigans", "img": "img/p15-00.jpg", "sold": true, "u": "https://byvalstore.com/product/cardigan-sweet-mocca/", "web": true, "p": 89900, "f": "Cardigan Sweet", "col": "Mocca", "hex": "#7b5a46"}, {"n": "Cardigan Sweet Candy", "c": "cardigans", "img": "img/p15-01.jpg", "sold": true, "u": "https://byvalstore.com/product/cardigan-sweet-candy/", "web": true, "p": 89900, "f": "Cardigan Sweet", "col": "Candy", "hex": "#f7a8c8"}, {"n": "Cardigan Sweet Navy", "c": "cardigans", "img": "img/p15-02.jpg", "sold": true, "u": "https://byvalstore.com/product/cardigan-sweet-navy/", "web": true, "p": 89900, "f": "Cardigan Sweet", "col": "Navy", "hex": "#1f2a4d"}, {"n": "Cardigan Sweet Vino", "c": "cardigans", "img": "img/p15-10.jpg", "sold": true, "u": "https://byvalstore.com/product/cardigan-sweet-vino/", "web": true, "p": 89900, "f": "Cardigan Sweet", "col": "Vino", "hex": "#6d1a2a"}, {"n": "Cardigan Sweet Yellow", "c": "cardigans", "img": "img/p15-11.jpg", "sold": false, "u": "https://byvalstore.com/product/cardigan-sweet-yellow/", "web": true, "p": 89900, "f": "Cardigan Sweet", "col": "Yellow", "hex": "#f2cf4a"}, {"n": "Cardigan Sweet Rosé", "c": "cardigans", "img": "img/p15-12.jpg", "sold": false, "u": "https://byvalstore.com/product/cardigan-sweet-rose/", "web": true, "p": 89900, "f": "Cardigan Sweet", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Cardigan Sweet Cherry", "c": "cardigans", "img": "img/p16-00.jpg", "sold": false, "u": "https://byvalstore.com/product/cardigan-sweet-cherry/", "web": true, "p": 89900, "f": "Cardigan Sweet", "col": "Cherry", "hex": "#b3123a"}, {"n": "Cardigan Sweet Blue", "c": "cardigans", "img": "img/p16-01.jpg", "sold": true, "u": "https://wa.me/573017510667?text=%C2%A1Hola%20Val%21%20Vi%20en%20el%20cat%C3%A1logo%20el%20Cardigan%20Sweet%20Blue%20y%20me%20interesa%20%F0%9F%92%97", "web": false, "p": 89900, "f": "Cardigan Sweet", "col": "Blue", "hex": "#7da7d9"}, {"n": "Cardigan Autumn Rosé", "c": "cardigans", "img": "img/p16-02.jpg", "sold": false, "u": "https://byvalstore.com/product/cardigan-autumn-rose/", "web": true, "p": 89900, "f": "Cardigan Autumn", "col": "Rosé", "hex": "#f2b6c6"}, {"n": "Cardigan Autumn Yellow", "c": "cardigans", "img": "img/p16-10.jpg", "sold": false, "u": "https://byvalstore.com/product/cardigan-autumn-yellow/", "web": true, "p": 89900, "f": "Cardigan Autumn", "col": "Yellow", "hex": "#f2cf4a"}, {"n": "Cardigan Autumn Blue", "c": "cardigans", "img": "img/p16-11.jpg", "sold": false, "u": "https://byvalstore.com/product/cardigan-autumn-blue/", "web": true, "p": 89900, "f": "Cardigan Autumn", "col": "Blue", "hex": "#7da7d9"}, {"n": "Cardigan Autumn Red", "c": "cardigans", "img": "img/p16-12.jpg", "sold": false, "u": "https://byvalstore.com/product/cardigan-autumn-red/", "web": true, "p": 89900, "f": "Cardigan Autumn", "col": "Red", "hex": "#c4161c"}];
+const WA = "https://wa.me/573017510667?text=";
+const waMsg = t => WA + encodeURIComponent(t);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + n.toLocaleString("es-CO");
+const CATS = [["todo","Todo"],["navidad","Navidad"],["sweaters","Sweaters"],["cardigans","Cardigans"],["chalecos","Chalecos"]];
+const MED = [["Rugby","55","50","60"],["Chaleco Polo","60","55","52"],["Fiorella","51","42","60"],["Marquesa","43","40","50"],["Polo Rayado","53","—","59"],["Milano","50","44","57"],["Bandeja Lila","48","34","55"]];
+const MEDF = {"Sweater Rugby":0,"Chaleco Polo":1,"Sweater Fiorella":2,"Sweater Marquesa":3,"Sweater Polo Rayado":4,"Sweater Milano":5,"Sweater Lila Pop":6};
+const ORDER = {navidad:0,sweaters:1,cardigans:2,chalecos:3};
+
+const general = waMsg("¡Hola Val! Vi el catálogo de BY VAL y quiero hacer un pedido 💗");
+for (const id of ["waTop","waFoot","fab"]) document.getElementById(id).href = general;
+document.getElementById("med").innerHTML = MED.map(r => "<tr>" + r.map(c => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("");
+
+/* group colors into references */
+const seen = new Set(), fams = new Map();
+for (const it of ITEMS) {
+  if (seen.has(it.n)) continue; seen.add(it.n);
+  if (!fams.has(it.f)) fams.set(it.f, {f: it.f, t: it.t || it.f, c: it.c, items: []});
+  fams.get(it.f).items.push(it);
+}
+const FAMS = [...fams.values()].map(F => {
+  F.items.sort((a,b) => a.sold - b.sold);
+  F.avail = F.items.filter(i => !i.sold);
+  F.soldN = F.items.length - F.avail.length;
+  const ps = (F.avail.length ? F.avail : F.items).map(i => i.p);
+  F.min = Math.min(...ps); F.max = Math.max(...ps);
+  return F;
+});
+const famOf = it => fams.get(it.f);
+
+function linkFor(it){
+  if (it.sold) return {h: waMsg(`¡Hola Val! El ${it.n} aparece agotado, ¿me avisas cuando vuelva? 💗`), l: "Avísame cuando vuelva", cls: "out"};
+  if (it.web) return {h: it.u, l: "Comprar", cls: ""};
+  return {h: waMsg(`¡Hola Val! Vi en el catálogo el ${it.n} y me interesa 💗`), l: "Pedir por WhatsApp", cls: "wa"};
+}
+const priceTxt = F => F.min === F.max ? money(F.min) : "Desde " + money(F.min);
+
+/* hero trio */
+const xmas = ITEMS.filter(i => i.c === "navidad");
+document.getElementById("trio").innerHTML = xmas.map(i =>
+  `<a href="#" data-n="${esc(i.n)}"><img src="${esc(i.img)}" alt="${esc(i.n)}"><b>${esc(i.n.replace("Sweater ",""))}</b><span>${money(i.p)}</span></a>`).join("");
+
+/* shelves */
+const mini = i => `<button class="mini" data-n="${esc(i.n)}"><img loading="lazy" src="${esc(i.img)}" alt="${esc(i.n)}"><b>${esc(i.n)}</b><span>${money(i.p)}</span></button>`;
+const hot = FAMS.filter(F => F.avail.length && F.soldN).sort((a,b) => b.soldN - a.soldN).slice(0,8).map(F => F.avail[0]);
+document.getElementById("hot").innerHTML = hot.map(mini).join("");
+const gift = ITEMS.filter(i => !i.sold && i.p < 89900).sort((a,b) => a.p - b.p);
+const giftSeen = new Set();
+document.getElementById("gift").innerHTML = gift.filter(i => !giftSeen.has(i.n) && giftSeen.add(i.n)).slice(0,10).map(mini).join("");
+document.querySelectorAll(".arr button").forEach(b => b.addEventListener("click", () => {
+  const s = document.getElementById(b.dataset.s); s.scrollBy({left: +b.dataset.d * s.clientWidth * .8, behavior: "smooth"});
+}));
+
+/* catalogue */
+let cat = "todo", showSold = true, page = 1;
+const PER = 12, pick = new Map();
+const chips = document.getElementById("chips");
+chips.innerHTML = CATS.map(([k,l]) => `<button class="chip" data-k="${k}" aria-pressed="${k===cat}">${l}</button>`).join("");
+
+function swatches(F, cur){
+  if (F.items.length < 2) return "";
+  return `<div class="sws">${F.items.map(i => `<button class="sw${i.sold?" x":""}" style="background:${esc(i.hex)}" data-f="${esc(F.f)}" data-n="${esc(i.n)}" aria-pressed="${i===cur}" aria-label="${esc(i.col||i.n)}${i.sold?" (agotado)":""}" title="${esc(i.col)}${i.sold?" · agotado":""}"></button>`).join("")}</div>`;
+}
+function card(F){
+  const items = showSold ? F.items : F.avail;
+  let cur = pick.get(F.f); if (!cur || !items.includes(cur)) cur = items[0];
+  const v = {...F, items};
+  const L = linkFor(cur);
+  return `<article class="card"><button class="ph${cur.sold?" sold":""}" data-n="${esc(cur.n)}" aria-label="Ver ${esc(cur.n)}"><img loading="lazy" src="${esc(cur.img)}" alt="${esc(cur.n)}"></button>
+    <h3>${esc(F.t)}</h3><p class="pr">${items.length>1 && F.min!==F.max ? priceTxt(F) : money(cur.p)}</p>
+    ${swatches(v, cur)}<p class="cn">${cur.col ? "Color: " + esc(cur.col) : ""}${items.length>1 ? " · " + items.length + " colores" : ""}</p>
+    <a class="buy ${L.cls}" href="${esc(L.h)}" target="_blank" rel="noopener">${L.l}</a></article>`;
+}
+function render(){
+  let list = FAMS.filter(F => cat === "todo" || F.c === cat);
+  if (!showSold) list = list.filter(F => F.avail.length);
+  list = list.slice().sort((a,b) => (!a.avail.length - !b.avail.length) || (ORDER[a.c] - ORDER[b.c]));
+  const colors = list.reduce((n,F) => n + F.avail.length, 0), soldC = list.reduce((n,F) => n + F.soldN, 0);
+  document.getElementById("ttl").textContent = CATS.find(c => c[0] === cat)[1];
+  document.getElementById("cnt").textContent = list.length + (list.length === 1 ? " referencia · " : " referencias · ") + colors + " colores disponibles" + (soldC ? " · " + soldC + " agotados" : "");
+  const pages = Math.max(1, Math.ceil(list.length / PER)); if (page > pages) page = pages;
+  const shown = list.slice((page-1)*PER, page*PER);
+  document.getElementById("grid").innerHTML = shown.length ? shown.map(card).join("") : `<p class="empty">No hay prendas disponibles en esta categoría por ahora.</p>`;
+  const pg = document.getElementById("pager");
+  if (pages < 2) { pg.innerHTML = ""; return; }
+  let b = `<button class="pg" data-p="${page-1}" ${page===1?"disabled":""} aria-label="Página anterior">‹</button>`;
+  for (let n = 1; n <= pages; n++) b += `<button class="pg" data-p="${n}" ${n===page?'aria-current="page"':""}>${n}</button>`;
+  b += `<button class="pg" data-p="${page+1}" ${page===pages?"disabled":""} aria-label="Página siguiente">›</button>`;
+  pg.innerHTML = b;
+}
+const byName = n => ITEMS.find(i => i.n === n);
+document.getElementById("grid").addEventListener("click", e => {
+  const sw = e.target.closest(".sw");
+  if (sw) { pick.set(sw.dataset.f, byName(sw.dataset.n)); render(); return; }
+  const ph = e.target.closest(".ph");
+  if (ph) openD(byName(ph.dataset.n));
+});
+document.getElementById("pager").addEventListener("click", e => {
+  const b = e.target.closest(".pg"); if (!b || b.disabled) return;
+  page = +b.dataset.p; render(); document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});
+});
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  cat = b.dataset.k; page = 1;
+  chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render(); document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});
+});
+
+/* detail window */
+const ov = document.getElementById("ov");
+let lastFocus = null;
+function fillD(it){
+  const F = famOf(it), L = linkFor(it);
+  document.getElementById("dimg").src = it.img; document.getElementById("dimg").alt = it.n;
+  document.getElementById("dph").className = "ph" + (it.sold ? " sold" : "");
+  document.getElementById("dn").textContent = F.t;
+  document.getElementById("dp").textContent = money(it.p);
+  document.getElementById("dsw").innerHTML = swatches(F, it);
+  document.getElementById("dc").textContent = it.col ? "Color: " + it.col + (it.sold ? " (agotado)" : "") : "";
+  const mi = MEDF[F.f];
+  document.getElementById("dm").textContent = mi !== undefined ? `Medidas aprox.: ancho ${MED[mi][1]} cm · cintura o cadera ${MED[mi][2]} cm · largo ${MED[mi][3]} cm` : "Talla única: queda holgada en S y M.";
+  const db = document.getElementById("db"); db.href = L.h; db.textContent = L.l; db.className = "buy " + L.cls;
+  document.getElementById("dw").href = waMsg(`¡Hola Val! Tengo una pregunta sobre el ${it.n} 💗`);
+}
+function openD(it){ if (!it) return; lastFocus = document.activeElement; fillD(it); ov.classList.add("on"); ov.setAttribute("aria-hidden","false"); document.getElementById("dx").focus(); }
+function closeD(){ ov.classList.remove("on"); ov.setAttribute("aria-hidden","true"); if (lastFocus) lastFocus.focus(); }
+document.getElementById("dx").addEventListener("click", closeD);
+ov.addEventListener("click", e => { if (e.target === ov) closeD(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ov.classList.contains("on")) closeD(); });
+document.getElementById("dsw").addEventListener("click", e => { const sw = e.target.closest(".sw"); if (sw) fillD(byName(sw.dataset.n)); });
+for (const id of ["hot","gift","trio"]) document.getElementById(id).addEventListener("click", e => {
+  const t = e.target.closest("[data-n]"); if (!t) return; e.preventDefault(); openD(byName(t.dataset.n));
+});
+
+render();
+}
+</script>
+</body>
+</html>
