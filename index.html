@@ -107,7 +107,7 @@ img{max-width:100%;display:block}
       <div class="strip" id="hot"></div>
     </div>
     <div class="row">
-      <div class="rowh"><div><h2>Regalos desde $74.900</h2><p>Para el amigo secreto y los detalles de Navidad.</p></div><div class="arr"><button data-s="gift" data-d="-1" aria-label="Anterior">‹</button><button data-s="gift" data-d="1" aria-label="Siguiente">›</button></div></div>
+      <div class="rowh"><div><h2>Regalos desde $74.900</h2><p>Para el Secret Santa y los detalles de Navidad.</p></div><div class="arr"><button data-s="gift" data-d="-1" aria-label="Anterior">‹</button><button data-s="gift" data-d="1" aria-label="Siguiente">›</button></div></div>
       <div class="strip" id="gift"></div>
     </div>
   </div>
@@ -286,7 +286,7 @@ const waMsg = t => WA + encodeURIComponent(t);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = n => "$" + n.toLocaleString("es-CO");
 const CATS = [["todo","Todo"],["navidad","Navidad"],["sweaters","Sweaters"],["cardigans","Cardigans"],["chalecos","Chalecos"]];
-const MED = [["Rugby","55","50","60"],["Chaleco Polo","60","55","52"],["Fiorella","51","42","60"],["Marquesa","43","40","50"],["Polo Rayado","53","—","59"],["Milano","50","44","57"],["Bandeja Lila","48","34","55"]];
+const MED = [["Rugby","55","50","60"],["Chaleco Polo","60","55","52"],["Fiorella","51","42","60"],["Marquesa","43","40","50"],["Polo Rayado","53","55","59"],["Milano","50","44","57"],["Bandeja Lila","48","34","55"]];
 const MEDF = {"Sweater Rugby":0,"Chaleco Polo":1,"Sweater Fiorella":2,"Sweater Marquesa":3,"Sweater Polo Rayado":4,"Sweater Milano":5,"Sweater Lila Pop":6};
 const ORDER = {navidad:0,sweaters:1,cardigans:2,chalecos:3};
 
