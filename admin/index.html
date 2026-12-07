@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel BY VAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#f1ece4;--cr:#fbf8f2;--ink:#3a1a1c;--soft:#7d6a66;--vino:#7a0f1c;--line:#e2d6ca;--ok:#2e7d4f;--err:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+h1,h2{font-family:Bellefair,Georgia,serif;font-weight:400;text-transform:uppercase;color:var(--vino);margin:0}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--vino);background:var(--vino);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
+.btn.alt{background:transparent;color:var(--vino)}
+.btn.danger{background:transparent;color:var(--err);border-color:var(--err)}
+.btn:disabled{opacity:.5;cursor:wait}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.in{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.in:focus,.btn:focus-visible{outline:3px solid #c9a0a6;outline-offset:1px}
+.help{font-size:13px;color:var(--soft);margin:4px 0 0}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:16px;background:#9e1622 repeating-linear-gradient(90deg,#a3162a 0 26px,#b9545d 26px 44px)}
+.lbox{background:var(--cr);width:min(100%,380px);padding:32px 24px;box-shadow:0 18px 40px rgba(40,2,8,.45);display:grid;gap:14px}
+.lbox h1{font-size:38px;text-align:center;line-height:1}
+.lbox p.sub{text-align:center;margin:-8px 0 4px;color:var(--soft);font-size:14px}
+.msg{font-size:14px;margin:0;color:var(--err)}
+
+/* app */
+header{position:sticky;top:0;z-index:5;background:var(--cr);border-bottom:1px solid var(--line)}
+.hwrap,.main{max-width:1000px;margin:0 auto;padding:12px 16px}
+.hwrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hwrap h1{font-size:28px;margin-right:auto;line-height:1}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tools .in{flex:1 1 200px;width:auto}
+.tools select.in{flex:0 1 180px}
+.count{font-size:14px;color:var(--soft);margin:0 0 10px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--cr);padding:10px;border-radius:8px;box-shadow:0 4px 12px rgba(74,6,16,.06)}
+.row img{width:64px;height:84px;object-fit:cover;border-radius:4px;background:#e9e1d6}
+.row.sold img{filter:grayscale(.7);opacity:.6}
+.nm{font-weight:600;line-height:1.3}
+.meta{font-size:13px;color:var(--soft)}
+.ctrls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.price{display:flex;align-items:center;gap:4px}
+.price input{width:110px;min-height:40px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;user-select:none}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .t{width:44px;height:26px;border-radius:999px;background:#c8d9cc;position:relative;transition:.2s;flex:none}
+.sw .t::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+.t{background:var(--err)}
+.sw input:checked+.t::after{left:21px}
+.sw input:focus-visible+.t{outline:3px solid #c9a0a6}
+.row .btn{min-height:40px;padding:6px 14px;font-size:14px}
+@media(max-width:560px){.row{grid-template-columns:56px minmax(0,1fr)}.row img{width:56px;height:74px}.row>.btn{grid-column:1/-1}}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(40,4,10,.6);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.dlg{background:var(--cr);width:min(100%,560px);padding:24px 20px;border-radius:6px;display:grid;gap:14px;margin:auto 0}
+.dlg h2{font-size:30px}
+.foto{display:flex;gap:14px;align-items:center}
+.foto img{width:110px;height:146px;object-fit:cover;border-radius:4px;background:#e9e1d6;flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.colorrow{display:flex;gap:8px}
+.colorrow input[type=color]{width:52px;height:44px;padding:2px;border:1.5px solid var(--line);border-radius:10px;background:#fff;flex:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}
+.acts .danger{margin-right:auto}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
+#toast.err{background:var(--err)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" class="hidden">
+  <form class="lbox" id="lform">
+    <h1>BY VAL</h1>
+    <p class="sub">Panel del catálogo</p>
+    <div><label for="le">Correo</label><input class="in" id="le" type="email" autocomplete="username" required></div>
+    <div><label for="lp">Contraseña</label><input class="in" id="lp" type="password" autocomplete="current-password" required></div>
+    <p class="msg" id="lmsg"></p>
+    <button class="btn" id="lbtn">Entrar</button>
+  </form>
+</section>
+
+<!-- PANEL -->
+<div id="app" class="hidden">
+  <header><div class="hwrap">
+    <h1>Panel BY VAL</h1>
+    <a class="btn alt" href="../" target="_blank" rel="noopener">Ver catálogo</a>
+    <button class="btn alt" id="out">Salir</button>
+  </div></header>
+  <main class="main">
+    <div class="tools">
+      <input class="in" id="q" type="search" placeholder="Buscar prenda…" aria-label="Buscar prenda">
+      <select class="in" id="fc" aria-label="Categoría">
+        <option value="">Todas</option><option value="navidad">Navidad</option><option value="sweaters">Sweaters</option><option value="cardigans">Cardigans</option><option value="chalecos">Chalecos</option>
+      </select>
+      <button class="btn" id="add">+ Agregar prenda</button>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<!-- EDITAR / AGREGAR -->
+<div class="ov hidden" id="ov">
+  <form class="dlg" id="form">
+    <h2 id="ftitle">Editar prenda</h2>
+    <div class="foto">
+      <img id="fimg" alt="">
+      <div>
+        <label class="btn alt" for="ffile" style="margin:0">Subir foto</label>
+        <input id="ffile" type="file" accept="image/*" class="hidden">
+        <p class="help">Desde tu celular o computador. Se ajusta sola de tamaño.</p>
+      </div>
+    </div>
+    <div><label for="fn">Nombre completo</label><input class="in" id="fn" required placeholder="Ej: Sweater Polka Blue"></div>
+    <div class="two">
+      <div><label for="fcat">Categoría</label>
+        <select class="in" id="fcat"><option value="navidad">Navidad</option><option value="sweaters">Sweaters</option><option value="cardigans">Cardigans</option><option value="chalecos">Chalecos</option></select></div>
+      <div><label for="fp">Precio</label><input class="in" id="fp" type="number" min="0" step="100" required placeholder="89900"></div>
+    </div>
+    <div><label for="fr">Modelo</label><input class="in" id="fr" list="refs" required placeholder="Ej: Sweater Polka">
+      <datalist id="refs"></datalist>
+      <p class="help">Las prendas con el mismo modelo salen juntas en una tarjeta, con bolitas para elegir el color.</p></div>
+    <div class="two">
+      <div><label for="fcol">Color</label><input class="in" id="fcol" placeholder="Ej: Blue"></div>
+      <div><label for="fhex">Color de la bolita</label><div class="colorrow"><input type="color" id="fhex" value="#cccccc" aria-label="Color de la bolita"></div></div>
+    </div>
+    <div><label for="fl">Link de compra en la web (opcional)</label><input class="in" id="fl" type="url" placeholder="https://byvalstore.com/product/…">
+      <p class="help">Si lo dejas vacío, el botón de la prenda será “Pedir por WhatsApp”.</p></div>
+    <label class="sw"><input type="checkbox" id="fs"><span class="t"></span> Agotado</label>
+    <div class="acts">
+      <button type="button" class="btn danger" id="del">Eliminar</button>
+      <button type="button" class="btn alt" id="cancel">Cancelar</button>
+      <button class="btn" id="save">Guardar</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="hidden" role="status"></div>
+
+<script>
+(() => {
+const sb = supabase.createClient("https://jafletmohonepxyvqukx.supabase.co", "sb_publishable_Vi2S0J0LF7fXWU3JXne9fg_lKNNowuu");
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Number(n).toLocaleString("es-CO");
+const src = f => /^https?:/.test(f || "") ? f : "../" + (f || "");
+const CAT = {navidad:"Navidad",sweaters:"Sweaters",cardigans:"Cardigans",chalecos:"Chalecos"};
+let rows = [], editing = null, newFoto = null;
+
+let tt;
+function toast(t, err){ const el = $("toast"); el.textContent = t; el.className = err ? "err" : ""; clearTimeout(tt); tt = setTimeout(() => el.className = "hidden", 2800); }
+function errMsg(e){
+  if (!e) return "Ocurrió un error";
+  if (e.code === "23505") return "Ya existe una prenda con ese nombre";
+  if (e.code === "42501" || /row-level security/i.test(e.message)) return "Tu usuario no tiene permiso para editar";
+  return e.message || "Ocurrió un error";
+}
+
+/* ---------- sesión ---------- */
+async function start(){
+  const { data: { session } } = await sb.auth.getSession();
+  session ? enter() : show("login");
+}
+function show(which){ $("login").classList.toggle("hidden", which !== "login"); $("app").classList.toggle("hidden", which !== "app"); }
+$("lform").addEventListener("submit", async e => {
+  e.preventDefault(); $("lmsg").textContent = ""; $("lbtn").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $("le").value.trim(), password: $("lp").value });
+  $("lbtn").disabled = false;
+  if (error) { $("lmsg").textContent = "Correo o contraseña incorrectos"; return; }
+  enter();
+});
+$("out").addEventListener("click", async () => { await sb.auth.signOut(); show("login"); });
+
+async function enter(){
+  const { data } = await sb.from("admins").select("email");
+  if (!data || !data.length) { await sb.auth.signOut(); show("login"); $("lmsg").textContent = "Este correo no tiene permiso para el panel"; return; }
+  show("app"); load();
+}
+
+/* ---------- lista ---------- */
+async function load(){
+  const { data, error } = await sb.from("productos").select("*").order("orden").order("id");
+  if (error) { toast(errMsg(error), true); return; }
+  rows = data; render();
+  $("refs").innerHTML = [...new Set(rows.map(r => r.referencia))].sort().map(r => `<option value="${esc(r)}">`).join("");
+}
+function render(){
+  const q = $("q").value.trim().toLowerCase(), c = $("fc").value;
+  const list = rows.filter(r => (!c || r.categoria === c) && (!q || (r.nombre + " " + r.referencia + " " + (r.color||"")).toLowerCase().includes(q)));
+  const sold = list.filter(r => r.agotado).length;
+  $("count").textContent = `${list.length} prendas · ${list.length - sold} disponibles · ${sold} agotadas`;
+  $("list").innerHTML = list.map(r => `
+    <div class="row${r.agotado ? " sold" : ""}" data-id="${r.id}">
+      <img loading="lazy" src="${esc(src(r.foto))}" alt="">
+      <div>
+        <div class="nm">${esc(r.nombre)}</div>
+        <div class="meta">${CAT[r.categoria]} · ${r.link ? "Compra en la web" : "Pedido por WhatsApp"}</div>
+        <div class="ctrls">
+          <span class="price">$<input type="number" min="0" step="100" value="${r.precio}" data-k="precio" aria-label="Precio de ${esc(r.nombre)}"></span>
+          <label class="sw"><input type="checkbox" data-k="agotado" ${r.agotado ? "checked" : ""}><span class="t"></span> Agotado</label>
+        </div>
+      </div>
+      <button class="btn alt" data-k="edit">Editar</button>
+    </div>`).join("") || `<p class="count">No hay prendas con ese filtro.</p>`;
+}
+$("q").addEventListener("input", render);
+$("fc").addEventListener("change", render);
+
+async function patch(id, fields){
+  const { error } = await sb.from("productos").update(fields).eq("id", id);
+  if (error) { toast(errMsg(error), true); load(); return false; }
+  Object.assign(rows.find(r => r.id === id), fields); return true;
+}
+$("list").addEventListener("change", async e => {
+  const row = e.target.closest(".row"); if (!row) return; const id = +row.dataset.id, k = e.target.dataset.k;
+  if (k === "precio") {
+    const v = Math.round(+e.target.value);
+    if (!(v >= 0) || e.target.value === "") { toast("Escribe un precio válido", true); return; }
+    if (await patch(id, { precio: v })) toast("Precio guardado: " + money(v));
+  }
+  if (k === "agotado") {
+    const v = e.target.checked;
+    if (await patch(id, { agotado: v })) { row.classList.toggle("sold", v); toast(v ? "Marcada como agotada" : "Marcada como disponible"); }
+  }
+});
+$("list").addEventListener("click", e => {
+  if (e.target.dataset.k !== "edit") return;
+  openForm(rows.find(r => r.id === +e.target.closest(".row").dataset.id));
+});
+
+/* ---------- formulario ---------- */
+function openForm(r){
+  editing = r || null; newFoto = null; $("ffile").value = "";
+  $("ftitle").textContent = r ? "Editar prenda" : "Agregar prenda";
+  $("del").classList.toggle("hidden", !r);
+  $("fimg").src = r ? src(r.foto) : "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+  $("fn").value = r?.nombre || ""; $("fcat").value = r?.categoria || $("fc").value || "sweaters";
+  $("fp").value = r?.precio ?? ""; $("fr").value = r?.referencia || ""; $("fcol").value = r?.color || "";
+  $("fhex").value = /^#[0-9a-f]{6}$/i.test(r?.hex || "") ? r.hex : "#cccccc";
+  $("fl").value = r?.link || ""; $("fs").checked = !!r?.agotado;
+  $("ov").classList.remove("hidden"); $("fn").focus();
+}
+function closeForm(){ $("ov").classList.add("hidden"); }
+$("add").addEventListener("click", () => openForm(null));
+$("cancel").addEventListener("click", closeForm);
+$("ov").addEventListener("click", e => { if (e.target === $("ov")) closeForm(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("ov").classList.contains("hidden")) closeForm(); });
+
+/* achica la foto a máx. 1000 px para que el catálogo cargue rápido */
+function shrink(file){
+  return new Promise((ok, bad) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => b ? ok(b) : bad(new Error("No se pudo leer la foto")), "image/jpeg", .85);
+    };
+    img.onerror = () => bad(new Error("Ese archivo no es una foto válida"));
+    img.src = url;
+  });
+}
+$("ffile").addEventListener("change", async () => {
+  const f = $("ffile").files[0]; if (!f) return;
+  try { newFoto = await shrink(f); $("fimg").src = URL.createObjectURL(newFoto); }
+  catch (e) { toast(e.message, true); }
+});
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!editing && !newFoto) { toast("Sube una foto de la prenda", true); return; }
+  $("save").disabled = true; $("save").textContent = "Guardando…";
+  try {
+    const nombre = $("fn").value.trim(), referencia = $("fr").value.trim();
+    const fields = {
+      nombre, categoria: $("fcat").value, referencia, color: $("fcol").value.trim() || null,
+      hex: $("fhex").value, precio: Math.round(+$("fp").value), agotado: $("fs").checked,
+      link: $("fl").value.trim() || null
+    };
+    if (newFoto) {
+      const slug = nombre.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "prenda";
+      const path = `${Date.now()}-${slug}.jpg`;
+      const up = await sb.storage.from("fotos").upload(path, newFoto, { contentType: "image/jpeg" });
+      if (up.error) throw up.error;
+      fields.foto = sb.storage.from("fotos").getPublicUrl(path).data.publicUrl;
+    }
+    let res;
+    if (editing) res = await sb.from("productos").update(fields).eq("id", editing.id);
+    else {
+      const same = rows.filter(r => r.referencia === referencia);
+      fields.orden = same.length ? Math.max(...same.map(r => r.orden)) + 1 : Math.max(0, ...rows.map(r => r.orden)) + 10;
+      res = await sb.from("productos").insert(fields);
+    }
+    if (res.error) throw res.error;
+    toast(editing ? "Cambios guardados" : "Prenda agregada"); closeForm(); load();
+  } catch (err) { toast(errMsg(err), true); }
+  finally { $("save").disabled = false; $("save").textContent = "Guardar"; }
+});
+
+$("del").addEventListener("click", async () => {
+  if (!editing || !confirm(`¿Eliminar "${editing.nombre}" del catálogo? Esto no se puede deshacer.`)) return;
+  const { error } = await sb.from("productos").delete().eq("id", editing.id);
+  if (error) { toast(errMsg(error), true); return; }
+  toast("Prenda eliminada"); closeForm(); load();
+});
+
+start();
+})();
+</script>
+</body>
+</html>
